@@ -3,7 +3,7 @@ name: gitlab-runner-lab
 
 services:
   runner:
-    image: gitlab/gitlab-runner:alpine
+    image: ${RUNNER_IMAGE}
     container_name: gitlab-runner
     restart: unless-stopped
 
