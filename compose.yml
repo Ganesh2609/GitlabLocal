@@ -1,0 +1,36 @@
+name: gitlab-lab
+
+services:
+  gitlab:
+    image: gitlab/gitlab-ce:19.5.9-ce.0
+    container_name: gitlab-lab
+    hostname: gitlab.localhost
+    restart: unless-stopped
+
+    environment:
+      GITLAB_OMNIBUS_CONFIG: |
+        external_url 'https://f3e9-2405-201-e030-20e8-7195-9644-e40e-a461.ngrok-free.app/'
+        nginx['listen_port'] = 80
+        nginx['listen_https'] = false
+        puma['worker_processes'] = 2
+
+    ports:
+      - "80:80"
+      - "2222:22"
+
+    volumes:
+      - gitlab-config:/etc/gitlab
+      - gitlab-logs:/var/log/gitlab
+      - gitlab-data:/var/opt/gitlab
+
+    shm_size: "256m"
+
+volumes:
+  gitlab-config:
+    name: gitlab-lab-config
+
+  gitlab-logs:
+    name: gitlab-lab-logs
+
+  gitlab-data:
+    name: gitlab-lab-data
